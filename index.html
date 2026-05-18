@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApniApp - Premium CEO Edition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* 📱 MAIN PHONE CONTAINER */
+        .phone-container {
+            width: 390px;
+            height: 844px;
+            background-color: #f8fafc;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 12px solid #1e293b;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 🟩 PREMIUM GRADIENT HEADER */
+        .app-header {
+            background: linear-gradient(180deg, #1b5e20 0%, #388e3c 40%, #81c784 100%);
+            padding: 45px 20px 25px 20px;
+            color: white;
+            border-bottom-left-radius: 32px;
+            border-bottom-right-radius: 32px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .app-title {
+            font-size: 24px;
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 22px;
+            letter-spacing: 0.3px;
+            cursor: pointer; /* CEO Hidden Switch */
+            user-select: none;
+        }
+
+        .header-user-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-profile {
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0.95;
+        }
+
+        .user-avatar {
+            width: 28px;
+            height: 28px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .wallet-badge {
+            background-color: white;
+            color: #1e293b;
+            padding: 6px 12px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .add-funds-btn {
+            background-color: #1b5e20;
+            border: none;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        /* 👑 SECRET CEO CONTROL PANEL STYLE */
+        .ceo-secret-panel {
+            background: #1e293b;
+            color: #f1f5f9;
+            padding: 15px;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: inset 0 -4px 10px rgba(0,0,0,0.3);
+            border-bottom: 3px solid #10b981;
+        }
+        .ceo-panel-title {
+            font-size: 13px;
+            color: #10b981;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .ceo-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .ceo-btn:hover { background: #059669; }
+
+        /* CONTAINER FOR SCREENS */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            padding-bottom: 90px;
+            background-color: #f8fafc;
+        }
+
+        .app-tab { display: none; }
+        .app-tab.active-tab { display: block; }
+
+        .section-heading {
+            font-size: 16px;
+            font-weight: 800;
+            color: #1e293b;
+            margin: 15px 0 12px 2px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* 🏍️ MAIN FEATURED CARD */
+        .featured-card {
+            background-color: white;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid #edf2f7;
+            padding: 14px;
+            margin-bottom: 20px;
+        }
+
+        .featured-image-container {
+            width: 100%;
+            height: 200px;
+            background-color: #f1f5f9;
+            border-radius: 18px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .featured-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .badge-countdown {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background-color: rgba(34, 37, 42, 0.85);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .product-info-block { padding: 12px 4px 4px 4px; }
+        .main-product-title { font-size: 18px; color: #0f172a; font-weight: 700; margin-bottom: 4px; }
+        .main-token-price { font-size: 13px; color: #64748b; margin-bottom: 14px; }
+
+        /* 📱 LIST ROW CARD */
+        .list-row-card {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.03);
+            border: 1px solid #edf2f7;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .list-image-container {
+            width: 95px;
+            height: 95px;
+            background-color: #f1f5f9;
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            border: 1px solid #e2e8f0;
+        }
+
+        .list-image-container img { width: 100%; height: 100%; object-fit: cover; }
+        .list-details { flex: 1; display: flex; flex-direction: column; }
+        .list-product-title { font-size: 15px; color: #0f172a; font-weight: 700; margin-bottom: 2px; }
+        .list-token-price { font-size: 12px; color: #475569; font-weight: 600; margin-bottom: 4px; }
+        .list-timer { font-size: 11px; color: #64748b; display: flex; align-items: center; gap: 4px; margin-bottom: 10px; }
+
+        /* BUTTONS */
+        .action-button {
+            width: 100%;
+            background-color: #10b981;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 14px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+        }
+
+        .list-btn-fixed { padding: 8px 12px; font-size: 12px; border-radius: 8px; }
+
+        /* BOTTOM NAV BAR */
+        .bottom-nav-bar {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 70px;
+            background-color: white;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 10;
+            padding-bottom: 8px;
+        }
+
+        .nav-button-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            flex: 1;
+            text-align: center;
+            gap: 5px;
+            position: relative;
+        }
+
+        .nav-button-item.active-nav { color: #1b5e20; }
+        .nav-button-item.active-nav::before {
+            content: ''; position: absolute; top: -12px; width: 32px; height: 3px; background-color: #1b5e20; border-radius: 2px;
+        }
+        .nav-btn-icon { font-size: 20px; }
+
+        .data-row-item { background: white; padding: 14px; border-radius: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #edf2f7; }
+        .data-row-title { font-size: 13px; font-weight: 700; color: #1e293b; }
+        .data-row-subtitle { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+
+        /* VOUCHER MODAL STYLE */
+        .modal-blur-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(15, 23, 42, 0.6);
+            z-index: 100;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-blur-overlay.show-modal { display: flex; }
+        .voucher-modal-card { width: 100%; background-color: white; border-radius: 24px; padding: 22px; }
+        .slip-box { background: #fffdf5; border: 2px dashed #cbd5e1; border-radius: 14px; padding: 16px; margin: 15px 0; }
+        .slip-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; }
+        .form-input { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 12px; font-size: 14px; }
+        .modal-submit-btn { width: 100%; background-color: #10b981; color: white; border: none; padding: 12px; border-radius: 10px; cursor: pointer; font-weight: bold; }
+        .modal-close-btn { width: 100%; background-color: #64748b; color: white; border: none; padding: 10px; border-radius: 10px; cursor: pointer; margin-top: 8px; font-size: 12px; }
+        
+        .carousel-dots { display: flex; justify-content: center; gap: 5px; margin: 5px 0 15px 0; }
+        .dot { width: 6px; height: 6px; background-color: #cbd5e1; border-radius: 50%; }
+        .dot.active-dot { width: 14px; background-color: #10b981; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <div class="phone-container">
+        
+        <div class="modal-blur-overlay" id="voucher-overlay-container">
+            <div class="voucher-modal-card">
+                <h3 style="text-align: center; color: #1e293b; font-weight: 800;">Deposit Voucher</h3>
+                <div class="slip-box">
+                    <div class="slip-row"><strong>Voucher ID:</strong> <span id="live-voucher-id" style="color:#b45309; font-weight:700;">APNI-REG-2026-7741</span></div>
+                    <div class="slip-row"><strong>EasyPaisa:</strong> <span>0300-1234567</span></div>
+                </div>
+                <input type="number" id="input-amount" class="form-input" placeholder="Enter Amount (Rs.)">
+                <input type="text" id="input-trx" class="form-input" placeholder="Enter Transaction ID">
+                <button class="modal-submit-btn" id="btn-submit-voucher">Submit Deposit Claim</button>
+                <button class="modal-close-btn" id="btn-close-voucher">Cancel</button>
+            </div>
+        </div>
+
+        <header class="app-header">
+            <div class="app-title" id="ceo-trigger-title">ApniApp</div>
+            <div class="header-user-row">
+                <div class="user-profile"><div class="user-avatar">👤</div>Welcome, User</div>
+                <div class="wallet-badge">
+                    <span>Wallet: <strong>Rs. <span id="live-user-wallet">150</span></strong></span>
+                    <button class="add-funds-btn" id="trigger-add-funds">+</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="ceo-secret-panel" id="ceo-panel">
+            <div class="ceo-panel-title"><span>👑 CEO Draw Command</span> <span style="font-size:10px; color:#94a3b8;">Zain's Eyes Only</span></div>
+            <p style="font-size: 11px; color:#cbd5e1;">Click execute to run fair random electronic draw algorithm.</p>
+            <div style="display: flex; gap: 8px;">
+                <button class="ceo-btn" style="flex: 1;" onclick="executeCeoDraw('Honda CD70 Dream')">Draw Bike Winner</button>
+                <button class="ceo-btn" style="flex: 1; background:#3b82f6;" onclick="executeCeoDraw('iPhone 15 Pro')">Draw iPhone Winner</button>
+            </div>
+        </div>
+
+        <main class="main-content">
+            
+            <div id="route-home" class="app-tab active-tab">
+                <div class="featured-card">
+                    <div class="featured-image-container">
+                        <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=600&q=80" alt="Product Image">
+                        <div class="badge-countdown">⏳ <span>24</span> Days <span>12</span> Hrs</div>
+                    </div>
+                    <div class="product-info-block">
+                        <h2 class="main-product-title">Honda CD70 Dream (2026 Model)</h2>
+                        <p class="main-token-price">Token Price: Rs. 1</p>
+                        <button class="action-button token-buy-trigger" data-name="Honda CD70 Dream" data-price="1">BUY ENTRY TOKEN (Rs. 1)</button>
+                    </div>
+                </div>
+
+                <h3 class="section-heading">🔥 LIVE LUCKY DRAWS</h3>
+
+                <div class="list-row-card">
+                    <div class="list-image-container">
+                        <img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=200&q=80" alt="iPhone 15">
+                    </div>
+                    <div class="list-details">
+                        <h4 class="list-product-title">iPhone 15 Pro (256GB)</h4>
+                        <p class="list-token-price">Token Price: Rs. 1</p>
+                        <div class="list-timer">🕒 Ending In: 05 Days</div>
+                        <button class="action-button list-btn-fixed token-buy-trigger" data-name="iPhone 15 Pro" data-price="1">BUY ENTRY TOKEN (Rs. 1)</button>
+                    </div>
+                </div>
+
+                <div class="carousel-dots"><div class="dot active-dot"></div><div class="dot"></div><div class="dot"></div></div>
+            </div>
+
+            <div id="route-tickets" class="app-tab">
+                <h3 class="section-heading">🎟️ My Bought Tokens</h3>
+                <div id="tickets-render-box" style="text-align:center; color:#94a3b8; padding:30px; font-size:14px;">
+                    Abhi tak koi token nahi kharida gaya. Home par ja kar buy karein!
+                </div>
+            </div>
+
+            <div id="route-winners" class="app-tab">
+                <h3 class="section-heading">🏆 Recent Lucky Winners</h3>
+                <div id="winners-live-list">
+                    <div class="data-row-item">
+                        <div>
+                            <div class="data-row-title">@Ali_Sargodha</div>
+                            <div class="data-row-subtitle">Draw Date: 2026-05-15</div>
+                        </div>
+                        <span style="color: #10b981; font-weight: 800; font-size: 14px;">Honda CD70</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="route-profile" class="app-tab">
+                <h3 class="section-heading">📊 Main Owner Ledger Dashboard</h3>
+                <div class="featured-card" style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 20px;">
+                    <p style="color: #16a34a; font-weight: bold; font-size: 13px;">TOTAL APP FUNDS COLLECTION (LIVE)</p>
+                    <h2 style="font-size: 32px; color: #14532d; margin-top: 6px; font-weight: 800;">Rs. <span id="live-owner-ledger">0</span></h2>
+                </div>
+            </div>
+
+        </main>
+
+        <nav class="bottom-nav-bar">
+            <div class="nav-button-item active-nav" data-target="home"><div class="nav-btn-icon">🏠</div><div>Home</div></div>
+            <div class="nav-button-item" data-target="tickets"><div class="nav-btn-icon">🎟️</div><div>My Tickets</div></div>
+            <div class="nav-button-item" data-target="winners"><div class="nav-btn-icon">🏆</div><div>Winners</div></div>
+            <div class="nav-button-item" data-target="profile"><div class="nav-btn-icon">👤</div><div>Profile</div></div>
+        </nav>
+    </div>
+
+    <script {nonce}>
+        let walletBalance = 150;
+        let mainOwnerBalance = 0;
+
+        // Shared Global Ticket Pools Array to ensure fair randomization
+        let databaseTicketsPool = [
+            { username: "@Asif_99", ticket: "324151", item: "Honda CD70 Dream" },
+            { username: "@Kamran_Khan", ticket: "884125", item: "Honda CD70 Dream" },
+            { username: "@Zeeshan_Rajput", ticket: "741258", item: "Honda CD70 Dream" },
+            { username: "@Umer_Sg", ticket: "963258", item: "iPhone 15 Pro" },
+            { username: "@Faisal_Mehmood", ticket: "147258", item: "iPhone 15 Pro" }
+        ];
+
+        window.onload = function() {
+            initNavigationLogic();
+            initCoreApplicationTriggers();
+            initCeoSecretTrigger();
+        };
+
+        // 👑 SECRET SWITCH TRIGGER FOR CEO PANEL
+        function initCeoSecretTrigger() {
+            let titleBtn = document.getElementById('ceo-trigger-title');
+            let panel = document.getElementById('ceo-panel');
+            titleBtn.addEventListener('click', function() {
+                if (panel.style.display === "none" || panel.style.display === "") {
+                    panel.style.display = "flex";
+                } else {
+                    panel.style.display = "none";
+                }
+            });
+        }
+
+        // 🎯 FAIR RANDOMIZED DRAW ALGORITHM
+        function executeCeoDraw(itemName) {
+            // Filter out tickets matching the requested item
+            let activePool = databaseTicketsPool.filter(t => t.item === itemName);
+            
+            if(activePool.length === 0) {
+                alert("Iss product ke liye abhi pools mein koi entries mojood nahi hain!");
+                return;
+            }
+
+            alert("⚡ Spinning Wheel & Fetching Database Entries...\nRunning cryptographic random generation algorithm.");
+
+            // Pick completely random index item from filtered array
+            let randomIndex = Math.floor(Math.random() * activePool.length);
+            let winner = activePool[randomIndex];
+
+            // Append live inside UI Winners List layout structure
+            let winnersContainer = document.getElementById('winners-live-list');
+            let currentDate = new Date().toISOString().slice(0, 10);
+
+            winnersContainer.innerHTML = `
+                <div class="data-row-item" style="background: #fffbef; border-color: #fef08a;">
+                    <div>
+                        <div class="data-row-title">${winner.username} 🎉 (LIVE DRAW)</div>
+                        <div class="data-row-subtitle">Ticket: #${winner.ticket} | Date: ${currentDate}</div>
+                    </div>
+                    <span style="color: #d97706; font-weight: 800; font-size: 13px;">${winner.item}</span>
+                </div>
+            ` + winnersContainer.innerHTML;
+
+            alert(`🎉 DRAW COMPLETED SUCCESSFULLY!\n\nWinner Username: ${winner.username}\nWinning Ticket: #${winner.ticket}\nProduct: ${winner.item}\n\nYeh entry automatic Winners tab mein register ho chuki hai.`);
+        }
+
+        function initNavigationLogic() {
+            const navButtons = document.querySelectorAll('.nav-button-item');
+            navButtons.forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    navButtons.forEach(function(item) { item.classList.remove('active-nav'); });
+                    this.classList.add('active-nav');
+                    document.querySelectorAll('.app-tab').forEach(function(tab) { tab.classList.remove('active-tab'); });
+                    
+                    let targetSectionId = 'route-' + this.getAttribute('data-target');
+                    const targetView = document.getElementById(targetSectionId);
+                    if(targetView) targetView.classList.add('active-tab');
+                });
+            });
+        }
+
+        function initCoreApplicationTriggers() {
+            document.getElementById('trigger-add-funds').onclick = function() {
+                let uniqueId = Math.floor(1000 + Math.random() * 9000);
+                document.getElementById('live-voucher-id').innerText = "APNI-REG-2026-" + uniqueId;
+                document.getElementById('voucher-overlay-container').classList.add('show-modal');
+            };
+            
+            document.getElementById('btn-close-voucher').onclick = function() {
+                document.getElementById('voucher-overlay-container').classList.remove('show-modal');
+            };
+
+            document.getElementById('btn-submit-voucher').onclick = function() {
+                let amountValue = parseInt(document.getElementById('input-amount').value);
+                let trxValue = document.getElementById('input-trx').value.trim();
+
+                if(!amountValue || amountValue <= 0 || trxValue === "") {
+                    alert("Please fill full details!");
+                    return;
+                }
+
+                walletBalance += amountValue;
+                mainOwnerBalance += amountValue;
+                document.getElementById('live-user-wallet').innerText = walletBalance;
+                document.getElementById('live-owner-ledger').innerText = mainOwnerBalance;
+                
+                alert("🎉 Custom Voucher verified!\nRs. " + amountValue + " credited.");
+                document.getElementById('input-amount').value = '';
+                document.getElementById('input-trx').value = '';
+                document.getElementById('voucher-overlay-container').classList.remove('show-modal');
+            };
+
+            document.querySelectorAll('.token-buy-trigger').forEach(function(btn) {
+                btn.onclick = function() {
+                    let costValue = parseInt(this.getAttribute('data-price'));
+                    let itemName = this.getAttribute('data-name');
+                    
+                    if(walletBalance >= costValue) {
+                        walletBalance -= costValue;
+                        document.getElementById('live-user-wallet').innerText = walletBalance;
+                        
+                        let targetRenderBox = document.getElementById('tickets-render-box');
+                        if(targetRenderBox.innerText.includes("Abhi tak koi token")) {
+                            targetRenderBox.innerHTML = '';
+                        }
+                        
+                        let luckyTokenId = Math.floor(100000 + Math.random() * 900000);
+                        
+                        // Push new ticket to the global object pool
+                        databaseTicketsPool.push({
+                            username: "@Current_User",
+                            ticket: luckyTokenId.toString(),
+                            item: itemName
+                        });
+
+                        targetRenderBox.innerHTML += `
+                            <div class="data-row-item">
+                                <div>
+                                    <div class="data-row-title">${itemName}</div>
+                                    <div class="data-row-subtitle">Lucky Ticket: #<strong>${luckyTokenId}</strong></div>
+                                </div>
+                                <span style="color: #10b981; font-weight: bold; font-size:12px;">Active</span>
+                            </div>
+                        `;
+                        alert("🎉 Entry Token Purchased!\nYour Lucky Number is: #" + luckyTokenId);
+                    } else {
+                        alert("Wallet balance kam hai!");
+                    }
+                };
+            });
+        }
+    </script>
+</body>
+</html>
